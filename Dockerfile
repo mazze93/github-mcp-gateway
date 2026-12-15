@@ -51,6 +51,10 @@ COPY src ./src
 RUN npx tsc --noEmit \
  && npx wrangler deploy --dry-run --outdir dist
 
+# TypeScript 7 ships a native compiler with its own Go dependencies. Only
+# the build needs it. Keep those binaries out of the Wrangler runtime.
+RUN rm -rf node_modules/@typescript node_modules/typescript node_modules/.bin/tsc
+
 # ----------------------------------------------------------------------------
 # Final stage: no shell, no npm, no compilers.
 # ----------------------------------------------------------------------------

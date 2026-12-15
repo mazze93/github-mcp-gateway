@@ -34,6 +34,8 @@ change to the container.
 
 - Move to @cloudflare/vitest-plugin and Vitest 5 to retire the vulnerable
   Zod pin. Require patched ws in Miniflare.
+- Keep the native TypeScript compiler and its bundled Go dependencies out
+  of the final toolchain image after typechecking.
 - **Consent screen shows where the authorization code is sent**, and warns on
   an unrecognised destination. Dynamic registration is open, so an attacker
   could register a client named "Claude Code" with their own redirect URI and
