@@ -21,8 +21,19 @@ change to the container.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Changed
+
+- Move both toolchain stages and all Node workflows to Node 26 on matching
+  Docker bases (Debian 13). Coordinate future Node major upgrades manually.
+- Report the package version during MCP initialization.
+- Update Wrangler, Workers types, Agents, the OAuth provider, Hono and CodeQL.
+
 ### Security
 
+- Move to @cloudflare/vitest-plugin and Vitest 5 to retire the vulnerable
+  Zod pin. Require patched ws in Miniflare.
 - **Consent screen shows where the authorization code is sent**, and warns on
   an unrecognised destination. Dynamic registration is open, so an attacker
   could register a client named "Claude Code" with their own redirect URI and
@@ -39,7 +50,7 @@ change to the container.
 - Run the full test suite on the exact deployment commit before publishing.
 - Refresh compatible transitive body-parser, fast-uri and qs versions to
   clear three production audit failures discovered during verification.
-- Align both toolchain image stages with CI/deploy/release on Node 24, pin
+- Align both toolchain image stages with CI/deploy/release, pin
   both base images by digest, and reject split majors or missing pins in CI.
   CI also dry-run builds the Worker using the final non-root image.
 
@@ -79,10 +90,9 @@ change to the container.
   changes; a grant minted under 0.x fails its next refresh with
   `invalid_grant` and the client re-authorizes once. Not a breaking change
   under this file's definition: no client has to be reconfigured.
-- Dependencies: `agents` 0.24 → 0.28.1 and `@modelcontextprotocol/sdk`
-  1.30.0 → 1.32.1 (moved together; `agents` pins the SDK exactly), plus
-  `workers-oauth-provider` 1.2.3, hono, zod, wrangler, workers-types and
-  vitest-pool-workers 0.23.0.
+- Dependencies: `agents` 0.24 → 0.37.0 and `@modelcontextprotocol/sdk`
+  1.30.0 → 1.32.2, with the MCP client and server peers at 2.4.0.
+  Update `workers-oauth-provider` to 1.4.2.
 
 ### Security
 
@@ -230,6 +240,7 @@ process, the license, and the security policy caught up with it.
 - `package.json` declares the Apache-2.0 license that `LICENSE` already
   carried.
 
-[Unreleased]: https://github.com/mazze93/github-mcp-gateway/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mazze93/github-mcp-gateway/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mazze93/github-mcp-gateway/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mazze93/github-mcp-gateway/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mazze93/github-mcp-gateway/releases/tag/v1.0.0

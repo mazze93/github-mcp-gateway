@@ -26,21 +26,6 @@ updates:
           - minor
           - patch
 
-    # vitest majors are held back ON PURPOSE. @cloudflare/vitest-pool-workers
-    # peers on `vitest@^4.1.0` and no published version of it accepts vitest 5
-    # (checked every release through 0.22.0). A vitest 5 bump therefore cannot
-    # install at all -- `npm ci` dies with ERESOLVE before a single test runs,
-    # which takes CI *and* deploy.yml down together, since both start with
-    # `npm ci`. That is exactly what happened on 2026-09-13.
-    #
-    # Remove this ignore only once vitest-pool-workers declares a peer range
-    # that includes 5, and bump the two together in one PR:
-    #   npm view @cloudflare/vitest-pool-workers peerDependencies.vitest
-    ignore:
-      - dependency-name: vitest
-        update-types:
-          - version-update:semver-major
-
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -55,21 +40,17 @@ updates:
         patterns:
           - "*"
 
-  # The toolchain image's bases (node:24-bookworm-slim, distroless
-  # nodejs24-debian12). Note these must move TOGETHER and in step with
-  # node-version in ci.yml/deploy.yml/release.yml -- Dependabot only sees the
-  # Dockerfile, so it will propose a build-stage bump on its own. A major it
-  # proposes is only mergeable if distroless publishes a matching runtime;
-  # nodejs26-debian12 did not exist when node:26 was offered (see the closed
-  # #28). Without this ecosystem the npm tree gets patched weekly while
-  # the base image the release is built on quietly rots — and the base is the
-  # part carrying the OS-level CVEs that `npm audit` cannot see.
+  # Coordinate Node majors across both Docker stages and all three workflows.
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: weekly
     commit-message:
       prefix: "build"
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
     groups:
       docker-base-images:
         patterns:
