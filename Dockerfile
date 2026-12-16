@@ -16,7 +16,7 @@
 # and "works in Actions" stop being separate questions.
 #
 #     docker run --rm -e CLOUDFLARE_API_TOKEN \
-#       -v "$PWD:/work" ghcr.io/mazze93/github-mcp-gateway-toolchain:v1.0.0 \
+#       -v "$PWD:/work" ghcr.io/mazze93/github-mcp-gateway-toolchain:v1.2.0 \
 #       deploy
 #
 # Hardening: multi-stage so no build toolchain reaches the final layer;
@@ -28,7 +28,7 @@
 
 # Pinned by digest, not just tag: a tag can be repointed at arbitrary content
 # after review, which is the same reasoning that pins the SHAs in ci.yml.
-FROM node:25-bookworm-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS build
+FROM node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 
 WORKDIR /app
 
@@ -51,10 +51,14 @@ COPY src ./src
 RUN npx tsc --noEmit \
  && npx wrangler deploy --dry-run --outdir dist
 
+# TypeScript 7 ships a native compiler with its own Go dependencies. Only
+# the build needs it. Keep those binaries out of the Wrangler runtime.
+RUN rm -rf node_modules/@typescript node_modules/typescript node_modules/.bin/tsc
+
 # ----------------------------------------------------------------------------
 # Final stage: no shell, no npm, no compilers.
 # ----------------------------------------------------------------------------
-FROM gcr.io/distroless/nodejs24-debian12:nonroot@sha256:14d42e2511532589a7c7e01a753667a74fcc96266e137e8125006b87b0c32d0a
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9
 
 # Make the runtime identity explicit before WORKDIR, so BuildKit creates
 # /app for this user. Wrangler needs to write .wrangler/tmp at runtime.

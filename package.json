@@ -1,6 +1,6 @@
 {
   "name": "github-mcp-gateway",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "license": "Apache-2.0",
   "keywords": [
@@ -38,23 +38,28 @@
     "kv:create": "wrangler kv namespace create OAUTH_KV"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@cloudflare/workers-oauth-provider": "^1.4.2",
+    "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "agents": "^0.34.1",
-    "hono": "^4.13.23",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.37.0",
+    "hono": "^5.0.3",
     "octokit": "^5.0.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.23.0",
-    "@cloudflare/workers-types": "^5.20261108.1",
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.12",
-    "wrangler": "^4.158.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "@hono/node-server": "^2.1.6",
     "sharp": "^0.35.4",
-    "undici": "^7.29.0"
+    "undici": "^7.29.0",
+    "miniflare": {
+      "ws": "^8.23.2"
+    }
   }
 }

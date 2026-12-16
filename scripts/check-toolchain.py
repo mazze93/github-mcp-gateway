@@ -11,8 +11,8 @@ images = re.findall(r"^FROM\s+(\S+)", dockerfile, re.MULTILINE)
 if len(images) != 2 or any(not re.search(r"@sha256:[a-f0-9]{64}$", image) for image in images):
     raise SystemExit("Both Docker base images must be pinned by sha256 digest")
 
-build = re.fullmatch(r"node:(\d+)-bookworm-slim@sha256:[a-f0-9]{64}", images[0])
-runtime = re.fullmatch(r"gcr.io/distroless/nodejs(\d+)-debian12:nonroot@sha256:[a-f0-9]{64}", images[1])
+build = re.fullmatch(r"node:(\d+)-trixie-slim@sha256:[a-f0-9]{64}", images[0])
+runtime = re.fullmatch(r"gcr.io/distroless/nodejs(\d+)-debian13:nonroot@sha256:[a-f0-9]{64}", images[1])
 if not build or not runtime:
     raise SystemExit("Unrecognized toolchain base image; review the runtime alignment policy")
 versions = {"Docker build": build[1], "Docker runtime": runtime[1]}

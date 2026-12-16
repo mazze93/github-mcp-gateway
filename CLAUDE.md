@@ -19,7 +19,7 @@ via a GitHub App user-to-server OAuth flow.
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # vitest run, via @cloudflare/vitest-pool-workers (real workerd, not a Node polyfill)
+npm test            # vitest run, via @cloudflare/vitest-plugin (real workerd, not a Node polyfill)
 npm test test/oauth-boundaries.test.ts   # one file
 npm test -- -t "localhost"       # one test by name
 npm run dev         # wrangler dev at http://localhost:8788 (needs .dev.vars)

@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpAgent } from "agents/mcp";
+import { version } from "../package.json";
 import { registerCheckTools } from "./tools/checks";
 import { registerContentTools } from "./tools/contents";
 import { registerIssueTools } from "./tools/issues";
@@ -11,7 +12,7 @@ import type { Props } from "./types";
 export class GitHubMcpAgent extends McpAgent<Env, Record<string, never>, Props> {
 	server = new McpServer({
 		name: "github-mcp-gateway",
-		version: "1.0.0",
+		version,
 	});
 
 	async init(): Promise<void> {
