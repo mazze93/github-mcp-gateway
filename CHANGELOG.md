@@ -21,7 +21,7 @@ change to the container.
 
 ## [Unreleased]
 
-## [1.2.0] - 2026-12-15
+## [1.2.0] - 2026-12-16
 
 ### Changed
 
@@ -32,6 +32,8 @@ change to the container.
 
 ### Security
 
+- Update semver to 7.8.6 and Vite to 8.4.4 for GHSA-rfgr-cjwv-66j6
+  and GHSA-p4f5-76q4-ffq7.
 - Move to @cloudflare/vitest-plugin and Vitest 5 to retire the vulnerable
   Zod pin. Require patched ws in Miniflare.
 - Keep the native TypeScript compiler and its bundled Go dependencies out
