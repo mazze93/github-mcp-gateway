@@ -39,9 +39,9 @@
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^1.4.2",
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "agents": "^0.37.0",
     "hono": "^5.0.3",
     "octokit": "^5.0.7",
