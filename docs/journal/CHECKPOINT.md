@@ -1,6 +1,6 @@
 # CHECKPOINT: merge tool squash default
 
-Last updated: 2026-12-16 (P0)
+Last updated: 2026-12-16 (P0 + checks; scripts/merge_audit.py added)
 Branch: `feat/merge-squash-default`
 
 - [x] P0: pre-flight and scaffold
@@ -21,8 +21,8 @@ design is settled in DECISIONS.md, so don't re-derive it.
 - **Live gateway:** `github_merge_pull_request` threw Cloudflare 1101 on 2026-12-16 and was not
   debugged. A live tool call is part of this repo's verification bar, so the PR can't be fully
   verified until that is fixed.
-- **Not checked yet:** whether a squash made with the App's token is signed by GitHub
-  (`required_signatures`).
+- **App-token squash signing:** only a live merge through the App can prove it (see DECISIONS.md,
+  "Checks run instead of left as perimeter"), so it is blocked by the 1101 crash.
 - **claude-code-skills clean-ups awaiting approval:** the empty remote branch
   `docs/ephemeral-guard-rationale`, restoring `hooks/ephemeral-guard.sh`, and removing
   `hooks(augmented)/`.
