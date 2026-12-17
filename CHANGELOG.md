@@ -21,6 +21,15 @@ change to the container.
 
 ## [Unreleased]
 
+### Fixed
+
+- Every authenticated `/mcp` and `/sse` request threw `ReferenceError: WeakRef
+  is not defined` (Cloudflare error 1101) after the 1.2.0 deploy. `agents` 0.37
+  uses `WeakRef`, which workerd hides before compatibility date 2025-05-05;
+  `wrangler.jsonc` now sets `enable_weak_ref`. CI missed this because
+  `@cloudflare/vitest-plugin` adds that flag to the test runtime itself, so
+  `test/compat-config.test.ts` checks the config text instead.
+
 ## [1.2.0] - 2026-12-16
 
 ### Changed

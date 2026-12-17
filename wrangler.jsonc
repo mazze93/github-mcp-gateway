@@ -19,7 +19,17 @@
   // That is not hypothetical: the flag sat here for months without the
   // provider option, and deploy.yml's smoke test flipped 200 -> 400 across two
   // deploys of identical code before it was found. Do not remove either half.
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  //
+  // enable_weak_ref: agents >= 0.37 calls WeakRef while constructing every
+  // Agent (dynamic-agents/root-channel.ts). workerd hides WeakRef before
+  // compatibility date 2025-05-05 unless this flag is set, so without it every
+  // authenticated /mcp request throws "ReferenceError: WeakRef is not defined"
+  // (Cloudflare error 1101). That shipped in v1.2.0 with CI green, because
+  // @cloudflare/vitest-plugin adds this flag to the TEST runtime for Vitest 5:
+  // tests have WeakRef whether or not production does.
+  // test/compat-config.test.ts therefore checks this file's text, not the
+  // runtime.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "enable_weak_ref"],
   "observability": {
     "enabled": true
   },
